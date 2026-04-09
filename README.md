@@ -13,7 +13,7 @@
 2. 避免自己🪜不穩定導致無法閱讀一些牆外平台的文章；
 3. 喜歡在網頁端讀文獻而不喜歡使用 PDF，使用本地化網頁對我眼睛很友好，還可以免於反覆登錄學校帳號。
 
-還有一個同功能的 chrome 插件正在做⋯⋯
+還有一個同功能的 chrome 插件見 [WenzyWong/web_reader_extension](https://github.com/WenzyWong/web_reader_extension)。
 
 ---
 
