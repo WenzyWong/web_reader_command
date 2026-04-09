@@ -1,4 +1,4 @@
-# Web reader - command tool
+# Web reader - command line tool
 
 將網頁以 Safari 閱讀模式風格保存為本地 HTML 文件，去除廣告等無關信息。
 
@@ -20,6 +20,8 @@
 ## 安裝
 
 ```bash
+git clone git@github.com:WenzyWong/web_reader_command.git
+cd web_reader_command
 bash install.sh
 ```
 
