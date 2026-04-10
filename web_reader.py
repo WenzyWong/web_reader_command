@@ -256,7 +256,10 @@ def fetch_page(url: str) -> tuple[str, str]:
 def fetch_page_js(url: str) -> tuple[str, str]:
     """使用 Playwright 抓取需要 JavaScript 渲染的頁面（如 Twitter/X）。"""
     try:
-        from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+        from playwright.sync_api import (
+            sync_playwright,
+            TimeoutError as PlaywrightTimeout,
+        )
     except ImportError:
         print("錯誤：抓取 Twitter/X 需要 Playwright。", file=sys.stderr)
         print("請執行：", file=sys.stderr)
@@ -356,7 +359,9 @@ def extract_twitter_content(html: str, url: str) -> tuple[str, str]:
         poster = video.get('poster', '').strip()
         if poster and poster not in seen_posters:
             seen_posters.add(poster)
-            media_parts.append(f'<figure><img src="{poster}" alt="video thumbnail"></figure>')
+            media_parts.append(
+                f'<figure><img src="{poster}" alt="video thumbnail"></figure>'
+            )
 
     return title or 'Untitled', '\n'.join(text_parts + media_parts)
 
@@ -407,7 +412,7 @@ def fix_images(soup: BeautifulSoup) -> None:
             if isinstance(existing, str):
                 existing = existing.split()
             if 'reader-image-tiny' not in existing:
-                img['class'] = existing + ['reader-image-tiny']
+                img['class'] = [*existing, 'reader-image-tiny']
             continue
 
         # 正文圖片：清除 style 中的 width 和 margin-inline-start
@@ -432,7 +437,9 @@ def build_html(title: str, content: str, source_url: str) -> str:
     fix_images(soup)
 
     date_str = datetime.now().strftime('%Y-%m-%d')
-    escaped_title = title.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    escaped_title = (
+        title.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    )
     escaped_url = source_url.replace('"', '%22')
 
     return f"""<!DOCTYPE html>
